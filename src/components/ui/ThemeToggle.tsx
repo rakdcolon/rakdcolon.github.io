@@ -1,26 +1,19 @@
-'use client'
+"use client";
 
-import { Moon, Sun } from 'lucide-react'
-import { useTheme } from '@/contexts/ThemeContext'
+import { Moon, Sun } from "lucide-react";
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme()
+  function toggle() {
+    const root = document.documentElement;
+    const next = getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch { /* Storage is optional. */ }
+  }
 
   return (
-    <button
-      onClick={toggleTheme}
-      className="p-2 rounded-full transition-all duration-300 hover:scale-110"
-      style={{
-        backgroundColor: theme === 'dark' ? '#333' : '#f0f0f0',
-        color: theme === 'dark' ? '#fff' : '#1d1d1f'
-      }}
-      aria-label="Toggle theme"
-    >
-      {theme === 'dark' ? (
-        <Sun className="h-5 w-5" />
-      ) : (
-        <Moon className="h-5 w-5" />
-      )}
+    <button className="theme" aria-label="Switch color theme" onClick={toggle} type="button">
+      <Moon className="moon" size={18} aria-hidden />
+      <Sun className="sun" size={19} aria-hidden />
     </button>
-  )
+  );
 }

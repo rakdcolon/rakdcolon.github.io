@@ -1,110 +1,23 @@
-# Rohan Karamel Portfolio
+# Rohan Karamel
 
-A minimal, Apple-inspired portfolio website showcasing my work as a Machine Learning Engineer and AI Researcher. Built with Next.js 15, TypeScript, and Tailwind CSS.
+[Portfolio](https://rakdcolon.github.io/) · [GitHub profile](https://github.com/rakdcolon)
 
-## Features
+A statically exported Next.js portfolio with a small Mandelbrot explorer. The first frame, project links, work history and contact details are available before JavaScript loads. Select a point in the image to zoom or use the keyboard-accessible controls below it.
 
-- Clean, minimal design inspired by Apple's design philosophy
-- Responsive layout that works on all devices
-- Smooth animations and transitions
-- Apple-style typography using system fonts
-- GitHub Pages deployment ready
-- SEO optimized with proper meta tags
+## Development
 
-## Quick Start
+Run `npm ci` and `npm run dev`. Open [localhost:3000](http://localhost:3000).
 
-1. Clone the repository
-   ```bash
-   git clone https://github.com/rakdcolon/portfolio.git
-   cd portfolio
-   ```
+- Run `npm run lint` and `npm run build` before release. The generated site is in `out/`.
+- Update the introduction, experience and projects in `src/components/sections/`. Contact links live in `src/lib/links.ts`. The page title and social preview are in `src/app/layout.tsx`.
+- The GitHub Pages workflow deploys pushes to `main`. The [profile README](https://github.com/rakdcolon/rakdcolon) lives in its own repository.
 
-2. Install dependencies
-   ```bash
-   npm install
-   ```
+## Artwork
 
-3. Run the development server
-   ```bash
-   npm run dev
-   ```
+The TypeScript explorer uses escape times to color points on the complex plane. It draws its own frames in the browser. [MandelbrotGPU](https://github.com/rakdcolon/MandelbrotGPU) is the separate Swift and Metal project.
 
-4. Open your browser
-   Navigate to [http://localhost:3000](http://localhost:3000)
+The [Puddle](https://solvepuddle.com/) cover uses the daily puzzle’s connected blue maze and the Puddle wordmark. The particle wave is a mathematical illustration for [mtlphys](https://github.com/rakdcolon/mtlphys). For the actual simulator, see the [grid shader](https://github.com/rakdcolon/mtlphys/blob/main/engine/shaders/Spatial.metal) and [surface renderer](https://github.com/rakdcolon/mtlphys/blob/main/engine/shaders/Render.metal).
 
-## Project Structure
+The generated images are checked in. To refresh the artwork after changing the palette or initial view, run `npm run art` with Node 22.18 or newer. The optional `npm run art -- --banner` also writes the profile panorama to `mandelbrot.png` in this directory.
 
-```
-src/
-├── app/
-│   ├── globals.css          # Global styles and design system
-│   ├── layout.tsx           # Root layout with SEO metadata
-│   └── page.tsx            # Main page component
-├── components/
-│   ├── sections/           # Page sections
-│   │   ├── Hero.tsx        # Hero section with introduction
-│   │   ├── About.tsx       # About me and skills
-│   │   ├── Experience.tsx  # Work experience
-│   │   ├── Projects.tsx    # Featured projects
-│   │   └── Contact.tsx     # Contact information
-│   └── ui/
-│       └── Navigation.tsx  # Navigation component
-```
-
-## Design System
-
-The portfolio uses a minimal, Apple-inspired design system with:
-
-- Colors: Primarily black and white with blue accents (#007aff)
-- Typography: Apple system fonts (-apple-system, BlinkMacSystemFont)
-- Spacing: Consistent spacing scale
-- Animations: Subtle, purposeful animations
-- Glass effects: Modern backdrop-blur effects
-
-## Technologies Used
-
-- Framework: Next.js 15 with App Router
-- Language: TypeScript
-- Styling: Tailwind CSS
-- Icons: Lucide React
-- Animations: Framer Motion
-- Deployment: GitHub Pages
-
-## Sections
-
-1. Hero - Introduction with name, title, and social links
-2. About - Background, education, and technical skills
-3. Experience - Work experience at Rutgers and GE Aerospace
-4. Projects - Featured projects including GPU Mandelbrot Renderer, JavaLM, and MyOperatingSystem
-5. Contact - Contact information and social media links
-
-## Deployment
-
-The site is configured for automatic deployment to GitHub Pages using GitHub Actions.
-
-### Setup GitHub Pages:
-
-1. Go to your repository settings
-2. Navigate to "Pages" section
-3. Set source to "GitHub Actions"
-4. Push to the main branch to trigger deployment
-
-The site will be available at `https://rakdcolon.github.io`
-
-## Customization
-
-To customize for your own portfolio:
-
-1. Update personal information in all components
-2. Replace project details in `Projects.tsx`
-3. Update experience information in `Experience.tsx`
-4. Modify contact information in `Contact.tsx`
-5. Update metadata in `layout.tsx`
-
-## Contributing
-
-Feel free to fork this project and customize it for your own portfolio. If you make improvements, pull requests are welcome!
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
+DM Sans and Newsreader are served locally with their licenses in `public/licenses/`.

@@ -6,15 +6,16 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "art": "node --experimental-strip-types scripts/render.mjs",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "framer-motion": "^11.3.28",
+    "@fontsource-variable/dm-sans": "6.0.2",
+    "@fontsource-variable/newsreader": "6.0.3",
     "lucide-react": "^0.439.0",
-    "next": "15.5.4",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "next": "15.5.31",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -23,9 +24,9 @@
     "@types/react-dom": "^19",
     "autoprefixer": "^10.4.16",
     "eslint": "^9",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "15.5.31",
     "postcss": "^8.4.32",
-    "tailwindcss": "^3.4.1",
+    "sharp": "0.34.4",
     "typescript": "5.9.3"
   }
 }

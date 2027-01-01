@@ -73,15 +73,15 @@ img, canvas { display: block; width: 100%; height: auto; }
 section, footer { border-top: 1px solid var(--line); padding: 66px 0; }
 
 /* Navigation */
-header, nav, .social, .social a, .section-heading, .section-heading a, .sources,
-.sources a, .contact-links, .contact-links a, .controls, figcaption, .project-title,
+header, nav, .social, .social a, .section-heading, .section-heading a, .source,
+.contact-links, .contact-links a, .controls, figcaption, .project-title,
 .project-title a { display: flex; align-items: center; }
 header, .section-heading, .project-title { justify-content: space-between; }
 header { height: 90px; }
 .logo { display: inline-flex; }
 .logo svg { width: 40px; }
 nav { gap: clamp(18px, 3vw, 38px); font-size: .945rem; font-weight: 540; }
-nav a, .section-heading a, .contact-links a, .sources a { padding-block: 9px; }
+nav a, .section-heading a, .contact-links a, .source { padding-block: 9px; }
 .theme, .controls button { width: 36px; height: 36px; border-radius: 50%; }
 .theme { border: 1px solid var(--line); }
 .theme:hover, .controls button:enabled:hover { background: var(--tint); }
@@ -122,21 +122,20 @@ figcaption { color: var(--muted); gap: 12px; font-size: .875rem; margin-top: 7px
 
 /* Projects */
 .section-heading { gap: 1rem; margin-bottom: 30px; }
-.section-heading a, .sources a, .contact-links a { gap: 6px; font-weight: 560; font-size: .93rem; }
+.section-heading a, .source, .contact-links a { gap: 6px; font-weight: 560; font-size: .93rem; }
 .section-heading a { color: var(--body); }
 .section-heading a:hover { color: var(--link); }
-.features { display: grid; grid-template-columns: 1fr 1fr; gap: 4%; }
+.features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 4%; }
 article { display: flex; flex-direction: column; align-items: flex-start; }
 .art {
-  display: grid;
-  place-items: center;
+  position: relative;
+  display: block;
   width: 100%;
   aspect-ratio: 20/9;
   border-radius: 13px;
   overflow: hidden;
-  container-type: inline-size;
 }
-.puddle img { height: 100%; object-fit: cover; }
+.art img { object-fit: cover; }
 .art > * { transition: transform .35s ease; }
 .art:hover > * { transform: scale(1.04); }
 .project-title { margin: 24px 0 11px; gap: 10px; width: 100%; flex-wrap: wrap; }
@@ -144,20 +143,8 @@ article { display: flex; flex-direction: column; align-items: flex-start; }
 .project-title a { gap: 6px; }
 .project-title span, .when { font-size: .9rem; color: var(--muted); }
 article p { flex: 1; max-width: 58ch; text-wrap: pretty; }
-.sources { gap: 24px; margin-top: 9px; flex-wrap: wrap; }
-.sources a { color: var(--link); }
-.sources a:hover, .contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.more { margin-top: 36px; }
-.more a {
-  display: grid;
-  grid-template-columns: 24px 164px 1fr 20px;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 0;
-  border-top: 1px solid var(--line);
-}
-.more h3 { font-size: 1.05rem; }
-.more span { color: var(--body); font-size: .975rem; }
+.source { margin-top: 9px; color: var(--link); }
+.source:hover, .contact-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Experience and contact */
 .experience { display: grid; grid-template-columns: 30% 1fr; gap: 4%; }
@@ -175,7 +162,6 @@ footer .section-heading { margin-bottom: 6px; }
   .wrap { width: 90%; }
   .hero { gap: 4%; padding-block: 56px 42px; }
   .experience { grid-template-columns: 26% 1fr; }
-  .more a { grid-template-columns: 22px 145px 1fr 18px; gap: 12px; }
 }
 @media (max-width: 760px) {
   .wrap { width: min(calc(100% - 44px), 560px); }
@@ -193,9 +179,6 @@ footer .section-heading { margin-bottom: 6px; }
   .section-heading a { font-size: .83rem; gap: 3px; }
   .project-title { margin-top: 17px; }
   .project-title h3 { font-size: 1.36rem; }
-  .more { margin-top: 24px; }
-  .more a { grid-template-columns: 22px 1fr 20px; gap: 6px 10px; }
-  .more span { grid-row: 2; grid-column: 2 / -1; }
   .experience { gap: 26px; }
   .experience li { display: block; }
   .when { display: block; margin: 0 0 6px; }

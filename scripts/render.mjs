@@ -40,34 +40,49 @@ function wave() {
   return sharp(Buffer.from(svg), { density: 144 }).resize(width, height);
 }
 
-// Illustrate JLLM's four attention heads with synthetic patterns. The blank
-// upper triangles show which future tokens each position cannot attend to.
+// A causal mask only allows each token to attend to itself and earlier tokens.
+// These illustrative heads favor nearby, periodic, anchor and offset positions.
+function attentionRow(head, row) {
+  const scores = Array.from({ length: row + 1 }, (_, col) => {
+    const distance = row - col;
+    const pattern = [
+      Math.exp(-distance * .55),
+      (.5 + .5 * Math.cos(distance * Math.PI / 2)) ** 2,
+      Math.exp(-(col % 5) * 1.3),
+      Math.exp(-Math.abs(distance - 4) * .65),
+    ][head];
+    return Math.exp(2.85 * pattern + .64 * Math.sin(row * 1.3 + col * 2.1)
+      + .46 * Math.cos((row + 2) * (col + 1) * .84));
+  });
+  const sum = scores.reduce((a, b) => a + b, 0);
+  return scores.map(score => score / sum);
+}
+
+function attentionColor(weight) {
+  if (weight === undefined) return "#eff8ff";
+  // Bring out small weights while keeping a consistent scale across heads.
+  const t = Math.min(1, Math.sqrt(3.5 * weight));
+  const rgb = [197 - 181 * t, 232 - 195 * t, 255 - 75 * t ** 2].map(Math.round);
+  return `rgb(${rgb.join(",")})`;
+}
+
 function attention() {
-  const palette = ["#a5d8ff", "#71b4ff", "#336df7", "#102dc6", "#0d1684"];
   const panels = [], shadows = [];
   for (let head = 0; head < 4; head++) {
     const cells = [];
     for (let row = 0; row < 16; row++) {
+      const weights = attentionRow(head, row);
       for (let col = 0; col < 16; col++) {
-        const distance = row - col;
-        const noise = Math.sin((row + 1) * 23.63 + (col + 1) * 71.05 + head * 32.6) * 4782;
-        const pattern = [
-          Math.exp(-distance * .71),
-          Math.sin((row + 2 * col) * .44) ** 6,
-          Math.exp(-(col % 5) * 1.7),
-          Math.exp(-Math.abs(distance - 4) * .6),
-        ][head];
-        const weight = .11 + (noise - Math.floor(noise)) ** 3 * .68
-          + pattern * .65 + .17 * Math.exp(-distance * .25);
-        const color = col > row ? "#edf7ff" : palette[Math.min(4, Math.round(weight * 4))];
+        const color = attentionColor(weights[col]);
         cells.push(`<rect x="${17 + col * 18}" y="${17 + row * 18}" width="16" height="16" rx="2" fill="${color}"/>`);
       }
     }
-    const x = 100 + head * 243, y = 135 + head * 15;
-    shadows.push(`<ellipse cx="${x + 140}" cy="${y + 282}" rx="197" ry="58" fill="url(#shadow)"/>`);
-    panels.push(`<g transform="matrix(.82 -.30 0 1 ${x} ${y})">
-      <rect x="7" y="1" width="320" height="320" rx="15" fill="url(#rim)"/>
-      <rect width="320" height="320" rx="15" fill="#daeafe" stroke="white" stroke-width="3"/>
+    const x = 78 + head * 259, y = 135 + head * 15;
+    const plane = `matrix(.82 -.30 0 1 ${x} ${y})`;
+    shadows.push(`<ellipse transform="${plane}" cx="176" cy="344" rx="222" ry="33" fill="url(#shadow)"/>`);
+    panels.push(`<g transform="${plane}">
+      <rect x="6" y="2" width="320" height="320" rx="15" fill="url(#rim)"/>
+      <rect width="320" height="320" rx="15" fill="#d8eaff" stroke="white" stroke-width="3"/>
       ${cells.join("")}
       <rect width="320" height="320" rx="15" fill="url(#shine)"/>
     </g>`);
@@ -75,18 +90,19 @@ function attention() {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540">
     <defs>
       <linearGradient id="bg" x2="100%" y2="100%">
-        <stop stop-color="#e3f4ff"/><stop offset="1" stop-color="#76aafc"/>
+        <stop stop-color="#e3f4ff"/><stop offset="1" stop-color="#83b5fa"/>
       </linearGradient>
       <radialGradient id="shadow">
-        <stop stop-color="#1044b4" stop-opacity=".46"/><stop offset="1" stop-color="#245ed4" stop-opacity="0"/>
+        <stop stop-color="#214eab" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#245ed4" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="shine" x2="100%" y2="25%">
-        <stop stop-color="white" stop-opacity=".28"/><stop offset=".42" stop-color="white" stop-opacity="0"/>
-        <stop offset=".9" stop-color="#042b93" stop-opacity=".07"/><stop offset="1" stop-color="#042b93" stop-opacity=".36"/>
+        <stop stop-color="white" stop-opacity=".17"/><stop offset=".55" stop-color="white" stop-opacity="0"/>
+        <stop offset="1" stop-color="#042b93" stop-opacity=".05"/>
       </linearGradient>
       <linearGradient id="rim" x2="0" y2="100%">
-        <stop stop-color="#f2ffff"/><stop offset=".08" stop-color="#6593e3"/>
-        <stop offset=".93" stop-color="#4878db"/><stop offset="1" stop-color="#1244b4"/>
+        <stop stop-color="#f2ffff"/><stop offset=".08" stop-color="#8fb4ed"/>
+        <stop offset=".95" stop-color="#658dda"/><stop offset="1" stop-color="#375dbb"/>
       </linearGradient>
     </defs>
     <rect width="1200" height="540" fill="url(#bg)"/>
@@ -95,8 +111,8 @@ function attention() {
   return sharp(Buffer.from(svg), { density: 144 }).resize(1200, 540);
 }
 
-await fractal(2400, 1080, { x: -1.76, y: 0, zoom: 25 }).webp({ quality: 94 }).toFile("public/minibrot.webp");
-await attention().webp({ quality: 95 }).toFile("public/attention.webp");
+await fractal(2400, 1080, { x: -0.76105, y: 0.0848, zoom: 2200 }).webp({ quality: 94 }).toFile("public/mandelbrot-spiral.webp");
+await attention().webp({ quality: 95 }).toFile("public/attention-heads.webp");
 await fractal(2280, 1520).webp({ quality: 93 }).toFile("public/seahorse.webp");
 await fractal(2400, 1260).jpeg({ quality: 91 }).toFile("public/mandelbrot.jpg");
 await wave().webp({ quality: 94 }).toFile("public/particles.webp");

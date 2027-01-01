@@ -22,14 +22,14 @@ const projects = [
     name: "MandelbrotGPU",
     stack: "Swift · Metal",
     source: github + "/MandelbrotGPU",
-    image: "/minibrot.webp",
+    image: "/mandelbrot-spiral.webp",
     description: "A macOS fractal explorer powered by a custom Metal compute shader. Pan and zoom through the Mandelbrot set, then export your favorite view as a 16K PNG.",
   },
   {
     name: "JLLM",
     stack: "Java",
     source: github + "/JLLM",
-    image: "/attention.webp",
+    image: "/attention-heads.webp",
     description: "A transformer language model that predicts the next token in a sequence. I wrote the tokenizer, multi-head attention and backpropagation code from scratch in Java.",
   },
 ];

@@ -29,7 +29,7 @@ const projects = [
     name: "JLLM",
     stack: "Java",
     source: github + "/JLLM",
-    image: "/attention-heads.webp",
+    image: "/jllm.webp",
     description: "A transformer language model that predicts the next token in a sequence. I wrote the tokenizer, multi-head attention and backpropagation code from scratch in Java.",
   },
 ];

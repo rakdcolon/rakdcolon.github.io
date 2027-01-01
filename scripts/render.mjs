@@ -106,13 +106,13 @@ function attention() {
       </linearGradient>
     </defs>
     <rect width="1200" height="540" fill="url(#bg)"/>
-    ${shadows.join("")}${panels.reverse().join("")}
+    ${shadows.join("")}${panels.join("")}
   </svg>`;
   return sharp(Buffer.from(svg), { density: 144 }).resize(1200, 540);
 }
 
 await fractal(2400, 1080, { x: -0.76105, y: 0.0848, zoom: 2200 }).webp({ quality: 94 }).toFile("public/mandelbrot-spiral.webp");
-await attention().webp({ quality: 95 }).toFile("public/attention-heads.webp");
+await attention().webp({ quality: 95 }).toFile("public/jllm.webp");
 await fractal(2280, 1520).webp({ quality: 93 }).toFile("public/seahorse.webp");
 await fractal(2400, 1260).jpeg({ quality: 91 }).toFile("public/mandelbrot.jpg");
 await wave().webp({ quality: 94 }).toFile("public/particles.webp");
